@@ -15,17 +15,20 @@ import WayofTime.alchemicalWizardry.common.summoning.meteor.MeteorRegistry;
 public class EntityMeteor extends EnergyBlastProjectile {
 
     private int meteorID;
+    private boolean isDense;
 
     public ArrayList<Reagent> reagentList = new ArrayList<>();
 
     public EntityMeteor(World world) {
         super(world);
         this.meteorID = 0;
+        this.isDense = false;
     }
 
-    public EntityMeteor(World world, double x, double y, double z, int meteorID) {
+    public EntityMeteor(World world, double x, double y, double z, int meteorID, boolean isDense) {
         super(world, x, y, z);
         this.meteorID = meteorID;
+        this.isDense = isDense;
     }
 
     @Override
@@ -33,6 +36,7 @@ public class EntityMeteor extends EnergyBlastProjectile {
         super.writeEntityToNBT(tag);
 
         tag.setInteger("meteorID", meteorID);
+        tag.setBoolean("isDense", isDense);
 
         for (Reagent r : reagentList) {
             tag.setBoolean("reagent." + r.name(), true);
@@ -45,6 +49,8 @@ public class EntityMeteor extends EnergyBlastProjectile {
         super.readEntityFromNBT(tag);
 
         meteorID = tag.getInteger("meteorID");
+        isDense = tag.getBoolean("isDense");
+
         for (Reagent r : ReagentRegistry.reagentList.values()) {
             if (tag.getBoolean("reagent." + r.name())) {
                 reagentList.add(r);
@@ -66,7 +72,7 @@ public class EntityMeteor extends EnergyBlastProjectile {
         if (mop.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && mop.entityHit != null) {
             this.onImpact(mop.entityHit);
         } else if (mop.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK) {
-            MeteorRegistry.createMeteorImpact(worldObj, mop.blockX, mop.blockY, mop.blockZ, this.meteorID, reagentList);
+            MeteorRegistry.createMeteorImpact(worldObj, mop.blockX, mop.blockY, mop.blockZ, this.meteorID, reagentList, isDense);
         }
 
         this.setDead();
@@ -75,7 +81,7 @@ public class EntityMeteor extends EnergyBlastProjectile {
     @Override
     public void onImpact(Entity target) {
         MeteorRegistry
-                .createMeteorImpact(worldObj, (int) this.posX, (int) this.posY, (int) this.posZ, meteorID, reagentList);
+                .createMeteorImpact(worldObj, (int) this.posX, (int) this.posY, (int) this.posZ, meteorID, reagentList, isDense);
 
         this.setDead();
     }

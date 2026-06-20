@@ -21,6 +21,7 @@ import WayofTime.alchemicalWizardry.api.alchemy.energy.Reagent;
 public class MeteorRegistry {
 
     public static List<Meteor> meteorList = new ArrayList<>();
+    public static List<DenseMeteor> denseMeteorList = new ArrayList<>();
 
     public static void loadConfig() {
         Gson gson = new GsonBuilder().setPrettyPrinting()
@@ -48,12 +49,17 @@ public class MeteorRegistry {
     public static void registerMeteor(Meteor meteor) {
         meteor.validate();
         meteorList.add(meteor);
+        DenseMeteor dm = new DenseMeteor(meteor);
+        dm.validate();
+        denseMeteorList.add(dm);
     }
 
+    // these two constructors are unused?
     public static void registerMeteor(ItemStack stack, String[] componentList, int radius, int cost) {
         registerMeteor(stack, MeteorComponent.parseStringArray(componentList), radius, cost, null, 0);
     }
 
+    // these two constructors are unused?
     public static void registerMeteor(ItemStack stack, List<MeteorComponent> componentList, int radius, int cost,
             List<MeteorComponent> fillerList, int fillerChance) {
         if (stack != null && componentList != null) {
@@ -63,9 +69,13 @@ public class MeteorRegistry {
         }
     }
 
-    public static void createMeteorImpact(World world, int x, int y, int z, int meteorID, List<Reagent> reagents) {
+    public static void createMeteorImpact(World world, int x, int y, int z, int meteorID, List<Reagent> reagents, boolean isDense) {
         if (meteorID < meteorList.size()) {
-            meteorList.get(meteorID).createMeteorImpact(world, x, y, z, reagents);
+            if (isDense) {
+                denseMeteorList.get(meteorID).createMeteorImpact(world, x, y, z, reagents);
+            } else {
+                meteorList.get(meteorID).createMeteorImpact(world, x, y, z, reagents);
+            }
         }
     }
 

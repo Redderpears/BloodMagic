@@ -55,7 +55,7 @@ public class RitualEffectSummonMeteor extends RitualEffect {
                 return;
             }
 
-            EntityMeteor meteor = new EntityMeteor(world, x + 0.5f, 257, z + 0.5f, meteorID);
+            EntityMeteor meteor = new EntityMeteor(world, x + 0.5f, 257, z + 0.5f, meteorID, false);
             meteor.motionY = -1.0f;
 
             for (Reagent r : ReagentRegistry.reagentList.values()) {

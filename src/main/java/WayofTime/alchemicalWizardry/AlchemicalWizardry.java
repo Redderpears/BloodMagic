@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
+import WayofTime.alchemicalWizardry.common.rituals.RitualEffectSummonDenseMeteor;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -696,7 +697,7 @@ public class AlchemicalWizardry {
 
     /**
      * Attempt to generate default configs at the given destination using a zip located at the given source.
-     * 
+     *
      * @param destination The destination path for the config, starting inside .minecraft.
      * @param source      The source path for the config's zip, starting in src/main/resources/
      */
@@ -4076,6 +4077,24 @@ public class AlchemicalWizardry {
                         0,
                         1.5,
                         false));
+        Rituals.registerRitual(
+            "AW0192CompactTower",
+            2,
+            AlchemicalWizardry.ritualCostFallingTower[0],
+            new RitualEffectSummonDenseMeteor(),
+            "Compact Mark of the Falling Tower",
+            new AlchemyCircleRenderer(
+                new ResourceLocation("alchemicalwizardry", "textures/models/SimpleTransCircle.png"),
+                1,
+                0,
+                0,
+                255,
+                0,
+                0.501,
+                0.501,
+                0,
+                3,
+                false));
         Rituals.registerRitual(
                 "AW020BalladOfAlchemy",
                 1,
