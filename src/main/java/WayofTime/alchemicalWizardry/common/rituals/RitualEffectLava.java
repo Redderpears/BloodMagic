@@ -87,7 +87,7 @@ public class RitualEffectLava extends RitualEffect {
                 SpellHelper.sendIndexedParticleToAllAround(world, x, y, z, 20, world.provider.dimensionId, 3, x, y, z);
             }
 
-            world.setBlock(x, y + 1, z, Blocks.lava, 0, 3);
+            world.setBlock(x, y + 1, z, Blocks.flowing_lava, 0, 3);
             SoulNetworkHandler.syphonFromNetwork(owner, this.getCostPerRefresh());
         } else {
             if (!this.canDrainReagent(ritualStone, ReagentRegistry.sanctusReagent, sanctusDrain, false)) {
@@ -95,6 +95,7 @@ public class RitualEffectLava extends RitualEffect {
             }
             TileEntity tile = world.getTileEntity(x, y + 1, z);
             if (tile instanceof IFluidHandler handler) {
+                AlchemicalWizardry.logger.info("found IFluidHandler");
                 int amount = handler.fill(ForgeDirection.DOWN, new FluidStack(FluidRegistry.LAVA, 1000), false);
                 if (amount >= 1000) {
                     handler.fill(ForgeDirection.DOWN, new FluidStack(FluidRegistry.LAVA, 1000), true);
@@ -103,6 +104,8 @@ public class RitualEffectLava extends RitualEffect {
 
                     SoulNetworkHandler.syphonFromNetwork(owner, this.getCostPerRefresh());
                 }
+            } else {
+                AlchemicalWizardry.logger.info("didn't find IFluidHandler");
             }
         }
     }

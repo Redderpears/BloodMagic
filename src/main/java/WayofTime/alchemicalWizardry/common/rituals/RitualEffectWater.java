@@ -109,7 +109,7 @@ public class RitualEffectWater extends RitualEffect {
                             .sendIndexedParticleToAllAround(world, x, y, z, 20, world.provider.dimensionId, 3, x, y, z);
                 }
 
-                world.setBlock(x, y + 1, z, Blocks.water, 0, 3);
+                world.setBlock(x, y + 1, z, Blocks.flowing_water, 0, 3);
                 SoulNetworkHandler.syphonFromNetwork(owner, this.getCostPerRefresh());
             }
         } else {
